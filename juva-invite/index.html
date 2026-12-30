@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="JUVA · Word duel">
+<meta property="og:description" content="You've been invited to a word duel.">
+<meta property="og:image" content="https://derjunimond.github.io/juva-invite/logo.png">
+<title>JUVA · Einladung</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px;background:#F4EFE6;color:#2B2620;font-family:system-ui,sans-serif}
+main{width:min(100%,420px);text-align:center;background:#FBF7EF;border:1px solid #D9D0BF;border-radius:26px;padding:26px 22px 30px}
+img{width:min(76%,240px);height:auto;display:block;margin:0 auto 16px}
+h1{font-size:clamp(24px,6vw,32px);line-height:1.15;color:#4F6338;margin:0 0 14px}
+p{font-size:16px;line-height:1.55;color:#71695C;margin:0 0 20px}
+a{display:block;border-radius:14px;padding:15px 20px;background:#4F6338;color:#fff;text-decoration:none;font-weight:800;font-size:17px}
+a:focus-visible{outline:3px solid #F78328;outline-offset:4px}small{display:block;line-height:1.5;color:#71695C;margin-top:18px}
+[hidden]{display:none}
+</style>
+</head>
+<body><main>
+<img src="logo.png" alt="JUVA" width="240" height="240">
+<h1 id="heading">Einladung zum Wortduell</h1>
+<p id="info">Dein Freund möchte mit dir spielen. Öffne JUVA, um die Einladung zu prüfen.</p>
+<a id="open" hidden>In JUVA öffnen</a>
+<small id="note">Die Einladung gilt bis zu fünf Minuten und ist nur für das eingeladene Profil bestimmt.</small>
+</main>
+<script>
+(() => {
+  const translations={
+    de:['Einladung zum Wortduell','Dein Freund möchte mit dir spielen. Öffne JUVA, um die Einladung zu prüfen.','In JUVA öffnen','Die Einladung gilt bis zu fünf Minuten und ist nur für das eingeladene Profil bestimmt.','Dieser Link enthält keine gültige Einladung.'],
+    en:['Word duel invitation','Your friend wants to play. Open JUVA to check the invitation.','Open JUVA','Invitations are valid for up to five minutes and only for the invited profile.','This link does not contain a valid invitation.'],
+    fr:['Invitation à un duel de mots','Ton ami veut jouer. Ouvre JUVA pour vérifier l’invitation.','Ouvrir JUVA','L’invitation est valable jusqu’à cinq minutes, uniquement pour le profil invité.','Ce lien ne contient pas d’invitation valide.'],
+    es:['Invitación a un duelo de palabras','Tu amigo quiere jugar. Abre JUVA para comprobar la invitación.','Abrir JUVA','La invitación dura hasta cinco minutos y solo sirve para el perfil invitado.','Este enlace no contiene una invitación válida.'],
+    it:['Invito a un duello di parole','Il tuo amico vuole giocare. Apri JUVA per verificare l’invito.','Apri JUVA','L’invito dura fino a cinque minuti ed è valido solo per il profilo invitato.','Questo link non contiene un invito valido.']
+  };
+  const lang=(navigator.language||'en').slice(0,2).toLowerCase();
+  const t=translations[lang]||translations.en;
+  document.documentElement.lang=translations[lang]?lang:'en';
+  document.getElementById('heading').textContent=t[0];
+  const info=document.getElementById('info');
+  const open=document.getElementById('open');
+  document.getElementById('note').textContent=t[3];
+  const params=new URLSearchParams(location.search);
+  const id=params.get('id')||'';
+  if(params.getAll('id').length!==1||!(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id))){
+    info.textContent=t[4];return;
+  }
+  info.textContent=t[1];
+  open.textContent=t[2];
+  open.href='juva://invite/'+id.toLowerCase();
+  open.hidden=false;
+})();
+</script></body></html>
